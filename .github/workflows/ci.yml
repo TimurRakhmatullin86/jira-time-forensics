@@ -26,5 +26,7 @@ jobs:
           node-version: 22
       - name: Install Forge CLI
         run: npm install -g @forge/cli@latest
+      - name: Disable CLI analytics prompt
+        run: forge settings set usage-analytics false
       - name: Lint manifest
-        run: forge lint --verbose
+        run: forge lint --verbose --non-interactive
