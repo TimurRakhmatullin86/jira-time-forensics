@@ -18,15 +18,25 @@ jobs:
       - run: npm test
 
   forge-lint:
+    # forge lint needs an Atlassian login. It runs only when the repo has
+    # FORGE_EMAIL and FORGE_API_TOKEN secrets; otherwise the step is skipped.
     runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install Forge CLI
+        if: env.FORGE_API_TOKEN != ''
         run: npm install -g @forge/cli@latest
-      - name: Disable CLI analytics prompt
-        run: forge settings set usage-analytics false
       - name: Lint manifest
-        run: forge lint --verbose --non-interactive
+        if: env.FORGE_API_TOKEN != ''
+        run: |
+          forge settings set usage-analytics false
+          forge lint --verbose --non-interactive
+      - name: Skip notice
+        if: env.FORGE_API_TOKEN == ''
+        run: echo "FORGE_API_TOKEN secret not set; forge lint skipped (run it locally with forge lint)."
