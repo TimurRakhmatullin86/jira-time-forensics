@@ -1,0 +1,28 @@
+{
+  "name": "jira-time-forensics",
+  "version": "0.1.0",
+  "description": "Forge app and Rovo agent that audits why a Jira ticket is stuck.",
+  "main": "src/index.js",
+  "license": "MIT",
+  "author": "Timur Rakhmatullin",
+  "scripts": {
+    "forge:deploy": "forge deploy",
+    "forge:install": "forge install",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.8.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

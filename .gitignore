@@ -1,0 +1,11 @@
+node_modules
+.forge
+dist
+*.log
+.DS_Store
+docs/PRIVATE-*
+docs/*.mp4
+docs/devpost-form.md
+.env
+.env.*
+docs/forge-setup.md
